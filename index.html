@@ -9,7 +9,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-:root{--bg:#EEF1F6;--ink:#1F2A44;--mut:#66718B;--card:#fff;--line:#DDE2EC;--up:#0E8A5F;--dn:#C2362F;--wait:#9A6A12;--acc:#F2A33A;--soft:#F4F6FA}
+:root{--bg:#EEF1F6;--ink:#1F2A44;--mut:#58647C;--card:#fff;--line:#DDE2EC;--up:#08734E;--dn:#B42318;--wait:#80560A;--acc:#F2A33A;--soft:#F4F6FA;--shadow:0 18px 50px -34px rgba(10,18,42,.42)}
 @media(prefers-color-scheme:dark){:root{--bg:#10162A;--ink:#E8ECF5;--mut:#93A0BC;--card:#1B2340;--line:#2A3558;--up:#3DD598;--dn:#FF6B64;--wait:#F2C14E;--soft:#222C4D}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -104,7 +104,11 @@ body:after{bottom:-26vmax;right:-16vmax;background:var(--acc);opacity:.13;animat
 kbd{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:inherit;font-size:.75rem}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-main{max-width:1060px}
+main{max-width:1180px;padding-top:28px}
+.top{margin-bottom:18px}.brand{display:flex;align-items:center;gap:13px}.brandmark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,var(--acc),#ffd480);color:#1F2A44;box-shadow:0 8px 20px -12px var(--acc)}.brandmark svg{width:24px;height:24px}.brandmeta{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:750}.topactions{display:flex;align-items:center;gap:10px}.sfx{height:42px;display:inline-flex;align-items:center;gap:8px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--mut);font:600 .82rem system-ui;cursor:pointer;transition:transform .18s,border-color .2s,color .2s,background .2s}.sfx:hover{transform:translateY(-1px);border-color:var(--acc);color:var(--ink)}.sfx[aria-pressed=true]{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 65%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--card))}.sfx svg{width:17px;height:17px}.seg{box-shadow:0 3px 10px -8px rgba(0,0,0,.35)}
+.card,.mood{box-shadow:var(--shadow)}.card{border-radius:18px;padding:20px}.coin{border-radius:15px;min-height:72px;padding:12px 14px}.coin[aria-pressed=true]{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 40%,transparent),0 12px 28px -20px var(--acc)}.mood{border-radius:16px;padding:12px 16px}.content .card{padding:22px}.verdict{margin-bottom:10px}.verdict b{font-size:1.8rem}.words{border:1px solid color-mix(in srgb,var(--line) 72%,transparent);padding:13px 15px}.k{border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.tabs{gap:8px}.tabs button{padding-inline:14px}
+.sfx:focus-visible,.coin:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,.steps button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:560px){main{padding:14px 12px 36px}.top{align-items:flex-start}.brand{gap:9px}.brandmark{width:36px;height:36px;border-radius:12px}.brandmeta{font-size:.58rem}.topactions{gap:6px}.sfx{width:42px;justify-content:center;padding:0}.sfx span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.content .card{padding:16px}.coin{min-height:68px}}
 .layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .side,.content{min-width:0}
 .coins{grid-auto-flow:column;grid-auto-columns:minmax(210px,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin-bottom:0}
@@ -115,7 +119,8 @@ main{max-width:1060px}
 .side .card{padding:10px 14px;margin:0 0 8px}.side .setg input,.side .setg select{width:125px}
 .levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-@media(max-width:560px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.risk{grid-template-columns:1fr}}
+@media(max-width:560px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.risk{grid-template-columns:repeat(3,minmax(0,1fr))}.risk .k{padding:8px 7px}.risk .k small{font-size:.68rem}.risk .k b{font-size:.9rem}.verdict b{font-size:1.5rem}.ring{width:52px;height:52px}.set>summary{min-height:44px;display:flex;align-items:center}.setg .go{min-height:44px}}
+@media(max-width:360px){.risk{grid-template-columns:1fr}.topactions{gap:4px}.seg button{padding-inline:10px}.brandmeta{letter-spacing:.08em}.levels .k b{font-size:1.05rem}}
 .k{min-width:0;overflow-wrap:anywhere}.k b{font-variant-numeric:tabular-nums}.levels .k{border-top:3px solid var(--line)}.levels .k b{font-size:1.2rem}
 .levels .stop{border-top-color:var(--dn)}.levels .tp{border-top-color:var(--up)}.levels .done{opacity:.55}
 .note{border:1px solid var(--wait);border-left-width:5px;border-radius:10px;padding:8px 12px;margin-bottom:12px}
@@ -124,21 +129,25 @@ main{max-width:1060px}
 .steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .out{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 @media(max-width:859px){.coin{grid-template-columns:minmax(0,1fr) auto}.coin>div:nth-child(2){display:none}.coins{grid-auto-columns:minmax(190px,62%)}}
+.version{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;color:var(--mut);font-size:.65rem;font-weight:700;letter-spacing:.04em;vertical-align:2px}
+.scorewrap{margin-left:auto;display:grid;justify-items:center;gap:1px}.scorelabel{font-size:.65rem;color:var(--mut);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.scorewrap .ring{margin-left:0}.ring .threshold{fill:var(--card);stroke:var(--mut);stroke-width:2}
+.live{font-variant-numeric:tabular-nums}.prog{height:2px}.prog i{background:var(--mut);opacity:.38;transition:width 1s linear,background-color .25s,opacity .25s}.prog.urgent i{background:var(--acc);opacity:1}
+.coin,.coin.buy,.coin.sell,.coin.wait,.coin.avoid{border-left-color:var(--line)}.coin[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 38%,transparent),0 12px 28px -20px var(--acc)}
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><h1>Trading Signals</h1>
-    <div class="seg" id="tf" role="group" aria-label="Timeframe"><button data-v="1h" aria-pressed="false">1h</button><button data-v="4h" aria-pressed="true">4h</button><button data-v="1d" aria-pressed="false">1d</button></div></div>
+  <div class="top"><div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.1 12l3.4 3.1L20 7.5M14.5 7.5H20v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h1>Trading Signals <span class="version">v2.3.1</span></h1><div class="brandmeta">Market intelligence · live workspace</div></div></div>
+    <div class="topactions"><button class="sfx" id="sfx" type="button" aria-pressed="false" aria-label="Turn sound effects on"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path class="wave" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="sfxLabel">Sound off</span></button><div class="seg" id="tf" role="group" aria-label="Timeframe"><button data-v="1h" aria-pressed="false">1h</button><button data-v="4h" aria-pressed="true">4h</button><button data-v="1d" aria-pressed="false">1d</button></div></div></div>
   <div class="live"><div id="live" class="small"></div><div class="prog"><i id="prog" style="width:0"></i></div></div>
-  <div id="msg" class="small"></div>
+  <div id="msg" class="small" role="status" aria-live="polite"></div>
   <div class="mood" id="mood" hidden></div>
   <div class="layout"><aside class="side"><details class="card set"><summary id="sum">Risk settings</summary><div class="setg">
     <label>Capital (USD)<input id="cap" type="number" value="10000" min="1"></label>
     <label>Risk per trade (%)<input id="risk" type="number" value="1" min="0.1" max="5" step="0.1"></label>
     <label>Short selling<select id="sh"><option value="1">Allowed (futures)</option><option value="0">Not allowed (spot)</option></select></label>
     <label>&nbsp;<button class="go" id="run">Refresh</button></label></div></details><div class="coins" id="coins"></div></aside>
-  <div class="content"><div class="card" id="detail" hidden aria-live="polite"></div></div></div>
+  <div class="content"><div class="card" id="detail" hidden></div></div></div>
   <details class="card"><summary>What do these terms mean?</summary><dl>
     <dt>Grade A / B / C</dt><dd>How many independent signals agree. A = strongest, and the bigger timeframe agrees too. C is weak and is left out of the track record. No grade means: don't trade.</dd>
     <dt>Stop loss</dt><dd>The price where the idea is proven wrong. You exit there and accept a small, planned loss.</dd>
@@ -159,6 +168,11 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v.replace(/var\((--[\w-]+)\)/,'$1')).trim();
 function swap(fn){if(!reduced&&document.startViewTransition)document.startViewTransition(fn);else fn()}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+let sfxOn=false,audioCtx=null;
+try{sfxOn=localStorage.getItem('sfx')==='1'}catch(e){}
+function syncSfx(){const b=document.getElementById('sfx');if(!b)return;b.setAttribute('aria-pressed',String(sfxOn));b.setAttribute('aria-label',sfxOn?'Turn sound effects off':'Turn sound effects on');document.getElementById('sfxLabel').textContent=sfxOn?'Sound on':'Sound off';b.querySelector('.wave').style.opacity=sfxOn?'1':'.25'}
+function blip(kind='tap'){if(!sfxOn)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),f=kind==='alert'?880:kind==='switch'?620:kind==='select'?760:520;osc.type='sine';osc.frequency.setValueAtTime(f,now);osc.frequency.exponentialRampToValueAtTime(f*1.18,now+.07);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(kind==='alert'?.026:.035,now+.014);gain.gain.exponentialRampToValueAtTime(.0001,now+.15);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.16)}catch(e){}}
+document.getElementById('sfx').onclick=()=>{sfxOn=!sfxOn;try{localStorage.setItem('sfx',sfxOn?'1':'0')}catch(e){}syncSfx();if(sfxOn)blip('switch');toast(sfxOn?'Sound effects on':'Sound effects off')};syncSfx();
 function animateNums(root){if(reduced)return;root.querySelectorAll('[data-n]').forEach(el=>{
   const to=+el.dataset.n,f={usd:x=>'$'+Math.round(x).toLocaleString('en-US'),fmt:x=>x>=100?x.toFixed(2):x>=1?x.toFixed(3):x.toFixed(5),int:x=>Math.round(x)}[el.dataset.f],from=el.dataset.f==='fmt'?to*.96:0,t0=performance.now();
   const step=t=>{const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
@@ -174,14 +188,14 @@ function stamp(){lastUpd=new Date()}
 setInterval(()=>{if(typeof tf==='undefined')return;const dur=TFMS[tf],now=Date.now(),rem=dur-now%dur,b=Math.floor(now/dur),
   hh=Math.floor(rem/36e5),mm=String(Math.floor(rem%36e5/6e4)).padStart(2,'0'),ss=String(Math.floor(rem%6e4/1e3)).padStart(2,'0');
   document.getElementById('live').innerHTML='<span class="pulse"></span>Live'+(lastUpd?' · updated '+lastUpd.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'')+' · next '+tf+' candle in '+hh+':'+mm+':'+ss;
-  document.getElementById('prog').style.width=((1-rem/dur)*100)+'%';
+  document.getElementById('prog').style.width=((1-rem/dur)*100)+'%';document.getElementById('prog').classList.toggle('urgent',rem<=5*60*1000);
   if(bucket!==null&&b!==bucket){toast('New candle closed: refreshing');setTimeout(run,4000)}bucket=b},1000);
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;
   if('123'.includes(e.key)&&e.key){document.getElementById('tf').children[+e.key-1].click()}
-  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&window.ORDER){e.preventDefault();const o=window.ORDER,i=o.indexOf(sel),j=(i+(e.key==='ArrowDown'?1:o.length-1))%o.length;sel=o[j];leg=0;renderCoins(o);swap(renderDetail)}});
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&e.target.closest('#coins .coin')&&window.ORDER){e.preventDefault();const o=window.ORDER,i=o.indexOf(sel),j=(i+(e.key==='ArrowDown'?1:o.length-1))%o.length;sel=o[j];leg=0;tab=verdict(data[sel].sig).k==='wait'?'why':'plan';renderCoins(o);$('coins').querySelector(`[data-symbol="${sel}"]`)?.focus();swap(renderDetail)}});
 </script>
 <script>
-const VERSION="2.3.0",$=id=>document.getElementById(id);$('ver').textContent=VERSION;
+const VERSION="2.3.1",$=id=>document.getElementById(id);$('ver').textContent=VERSION;
 const SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT'],HOSTS=['https://data-api.binance.vision','https://api.binance.com','https://api.binance.us'];
 const TFMS={'1h':36e5,'4h':144e5,'1d':864e5,'1w':6048e5},HTF={'1h':'4h','4h':'1d','1d':'1w'};
 let tf='4h',data={},sel=null,tab='plan',leg=0,seq=0;
@@ -191,21 +205,22 @@ const fmt=x=>x>=100?x.toFixed(2):x>=1?x.toFixed(3):x.toFixed(5),usd=x=>'$'+x.toL
 const sh=()=>$('sh').value==='1';
 function verdict(s){if(!s.grade)return{k:'wait',t:'WAIT'};if(s.score>0)return{k:'buy',t:'BUY'};return sh()?{k:'sell',t:'SELL / SHORT'}:{k:'avoid',t:'AVOID'}}
 async function run(){
-  $('msg').textContent='Loading market data…';$('msg').className='small';data={};const my=++seq,iv=tf;window.ORDER=null;skeleton();
+  const oldData=data,oldSel=sel,oldSignal=oldData[oldSel]?.sig;$('msg').textContent=Object.keys(oldData).length?'Updating market data…':'Loading market data…';$('msg').className='small';const my=++seq,iv=tf;
+  if(!Object.keys(oldData).length){window.ORDER=null;skeleton()}
   try{
     const got={};await Promise.all(SYMS.map(async s=>{const[a,b]=await Promise.all([klines(s,iv),klines(s,HTF[iv])]);a.pop();
       const I=Strat.build(a);I.tfMs=TFMS[iv];I.htf=Strat.makeHtf(b,TFMS[HTF[iv]]);const sig=Strat.signalAt(I,a.length-1);if(sig)got[s]={I,sig}}));
     if(my!==seq)return;if(Object.keys(got).length<SYMS.length)throw new Error('not enough price history');data=got;
     $('msg').textContent='';const order=SYMS.slice().sort((x,y)=>Math.abs(data[y].sig.score)-Math.abs(data[x].sig.score));
-    sel=order[0];renderMood();renderCoins(order,true);renderDetail();stamp()
-  }catch(e){if(my!==seq)return;$('coins').innerHTML='';$('msg').innerHTML='<span class="err">Could not load market data ('+e.message+'). Check your connection and try again.</span>'}}
+    sel=got[oldSel]?oldSel:order[0];const movedToActionable=SYMS.some(sym=>{const before=oldData[sym]?.sig,after=got[sym]?.sig;return after?.grade&&after.grade!=='C'&&(!before?.grade||before.grade==='C'||Math.sign(before.score)!==Math.sign(after.score))});if(movedToActionable)blip('alert');if(!oldSignal||!got[oldSel]||oldSignal.score!==got[oldSel].sig.score||oldSignal.grade!==got[oldSel].sig.grade){leg=0;if(verdict(got[sel].sig).k==='wait')tab='why';else if(oldSignal&&verdict(oldSignal).k==='wait')tab='plan'}renderMood();renderCoins(order,!Object.keys(oldData).length);renderDetail();stamp()
+  }catch(e){if(my!==seq)return;$('msg').innerHTML=Object.keys(oldData).length?'<span class="err">Update failed · showing last successful data. '+e.message+'</span>':'<span class="err">Could not load market data ('+e.message+'). Check your connection and try again.</span>'}}
 function renderMood(){const up=SYMS.filter(s=>data[s].sig.score>=30).length,dn=SYMS.filter(s=>data[s].sig.score<=-30).length,n=SYMS.length;
   const m=up>=3?['Mostly bullish','var(--up)',up+' of '+n+' coins are trending up']:dn>=3?['Mostly bearish','var(--dn)',dn+' of '+n+' coins are trending down']:['Mixed / sideways','var(--wait)','No clear market-wide direction'];
   document.documentElement.style.setProperty('--mood',cssv(m[1]));$('mood').hidden=false;$('mood').innerHTML=`<span class="dot" style="background:${m[1]}"></span><div><b>${m[0]}</b> <span class="mut">· ${m[2]}</span></div>`}
 function renderCoins(order,anim){window.ORDER=order;$('coins').innerHTML='';order.forEach(s=>{const d=data[s].sig,v=verdict(d),w=Math.abs(d.score)/2,b=document.createElement('button');
-  b.className='coin '+v.k+(anim?' enter':'');b.style.setProperty('--i',order.indexOf(s));b.setAttribute('aria-pressed',s===sel);
+  b.className='coin '+v.k+(anim?' enter':'');b.dataset.symbol=s;b.style.setProperty('--i',order.indexOf(s));b.setAttribute('aria-pressed',s===sel);
   b.innerHTML=`<div><b>${s.replace('USDT','')}</b><small data-n="${d.close}" data-f="fmt">${fmt(d.close)}</small></div><div><div class="gauge"><i style="transform-origin:${d.score>=0?'left':'right'};left:${d.score>=0?50:50-w}%;width:${w}%;background:${d.score>=0?'var(--up)':'var(--dn)'}"></i></div><small>${d.regime==='range'?'Sideways market':d.regime==='trend'?'Trending':'Weak trend'}</small></div><span class="chip">${v.t}${d.grade&&v.k!=='wait'?' · '+d.grade:''}</span>`;
-  b.onclick=()=>{sel=s;leg=0;renderCoins(order);swap(renderDetail)};$('coins').append(b)});if(anim)animateNums($('coins'))}
+  b.onclick=()=>{sel=s;leg=0;tab=verdict(data[s].sig).k==='wait'?'why':'plan';renderCoins(order);$('coins').querySelector(`[data-symbol="${s}"]`)?.focus();swap(renderDetail)};$('coins').append(b)});if(anim)animateNums($('coins'))}
 function words(n,d,p,v){
   if(v.k==='wait')return d.blocked?`The next ${d.score>0?'resistance':'support'} level is closer than ${Strat.RR}R, so there isn't enough room for profit. Wait.`:Math.abs(d.score)<30?`${n} has no clear direction right now. No position is the best position.`:`A setup in ${n} is forming but isn't strong enough yet. Check again after the next candle closes.`;
   if(v.k==='avoid')return `${n} is trending down. With short selling off, stay out.`;
@@ -234,22 +249,22 @@ function renderDetail(){
     <p class="small">All history: ${a.n} trades, ${pc(a.win)} wins, profit factor ${pf(a)}. Trend: ${b.trend.n} · bounce: ${b.range.n}. This test does not apply the capital cap on position size.</p>
     ${a.n<30?`<p class="small err">Only ${a.n} trades: too few to trust.</p>`:''}<canvas id="cv" width="700" height="110"></canvas>`;window._cv=a.curve}
   const box=$('detail'),col=d.score>=0?'var(--up)':'var(--dn)',sc=Math.abs(d.score),closed=new Date(I.cs[I.cs.length-1].t+I.tfMs);box.hidden=false;
-  box.innerHTML=`<div class="verdict"><b>${n}</b><span class="chip ${v.k}">${v.t}</span>${d.grade?`<span class="grade ${d.grade}" title="Setup grade">${d.grade}</span>`:''}<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="Signal strength ${sc.toFixed(0)} of 100"><circle class="bg" cx="32" cy="32" r="26"/><circle class="rg" cx="32" cy="32" r="26" stroke="${col}" stroke-dasharray="163.4" style="stroke-dashoffset:${163.4*(1-sc/100)}"/><text x="32" y="32">${sc.toFixed(0)}</text></svg></div>
-  <div class="small">Signal from the candle closed ${closed.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · check the live price before acting</div><div class="words">${words(n,d,p,v)}</div>${top}
-  <div class="tabs" role="tablist">${[['plan','Exit plan'],['why','Why'],['hist','Track record']].map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join('')}</div><div class="tabbody">${body}</div>`;
-  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;swap(renderDetail)});
+  box.innerHTML=`<div class="verdict"><b>${n}</b><span class="chip ${v.k}" role="status" aria-live="polite">${v.t}</span>${d.grade?`<span class="grade ${d.grade}" title="Setup grade">${d.grade}</span>`:''}<div class="scorewrap"><small class="scorelabel">Signal score</small><svg class="ring" viewBox="0 0 64 64" role="img" aria-label="Signal strength ${sc.toFixed(0)} of 100; actionable threshold ${Strat.TH}"><circle class="bg" cx="32" cy="32" r="26"/><circle class="rg" cx="32" cy="32" r="26" stroke="${v.k==='buy'?'var(--up)':v.k==='sell'?'var(--dn)':'var(--wait)'}" stroke-dasharray="163.4" style="stroke-dashoffset:${163.4*(1-sc/100)}"/><circle class="threshold" cx="16.7" cy="53" r="3"/><text x="32" y="32">${sc.toFixed(0)}</text></svg></div></div>
+  <div class="small">Signal from the candle closed ${closed.toLocaleString('en-US', {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · check the live price before acting</div><div class="words">${words(n,d,p,v)}</div>${top}
+  <div class="tabs" role="tablist" aria-label="Signal details">${[['plan','Exit plan'],['why','Why'],['hist','Track record']].map(t=>`<button role="tab" id="tab-${t[0]}" aria-controls="detail-panel" data-t="${t[0]}" aria-selected="${tab===t[0]}" tabindex="${tab===t[0]?'0':'-1'}">${t[1]}</button>`).join('')}</div><div class="tabbody" id="detail-panel" role="tabpanel" aria-labelledby="tab-${tab}" tabindex="0">${body}</div>`;
+  box.querySelectorAll('[data-t]').forEach(b=>{b.onclick=()=>{tab=b.dataset.t;swap(()=>{renderDetail();$('tab-'+tab)?.focus()})};b.onkeydown=e=>{const tabs=[...box.querySelectorAll('[role="tab"]')],i=tabs.indexOf(b);let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();tabs[j].click()}});
   box.querySelectorAll('[data-leg]').forEach(b=>b.onclick=()=>{leg=+b.dataset.leg;swap(renderDetail)});
   if($('copy'))$('copy').onclick=()=>{const t=`${n}/USDT ${v.t} (grade ${d.grade}, ${tf})\nEntry ${fmt(p.entry)}\nStop ${fmt(p.sl)}\nTarget 1 ${fmt(p.tp1)}: close 50%, move stop to entry\nTarget 2 ${fmt(p.tp2)}: close the rest\nSize ${p.size.toPrecision(3)} ${n} (${money(p.notional)})\nRisk ${money(L)} before fees`;
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Plan copied ✓'),()=>toast('Could not copy'))};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{blip('copy');toast('Plan copied ✓')},()=>toast('Could not copy'))};
   if(tab==='hist')draw(window._cv)}
-function summary(){const c=+$('cap').value;$('sum').textContent=`Risk: ${$('risk').value}% of $${c.toLocaleString('en-US')} · ${sh()?'long + short':'spot only'}`}
+function summary(){const c=+$('cap').value,r=+$('risk').value,max=c*r/100;$('sum').textContent=`Risk: ${$('risk').value}% · $${Math.round(max).toLocaleString('en-US')} max / trade · ${sh()?'long + short':'spot only'}`}
 try{const o=JSON.parse(localStorage.getItem('cfg')||'{}');['cap','risk','sh'].forEach(k=>{if(o[k])$(k).value=o[k]})}catch(e){}summary();
 function draw(cv){const el=$('cv');if(!el)return;if(cv.length<2)cv=[1,1];const c=el.getContext('2d'),w=700,h=110,mn=Math.min(...cv),mx=Math.max(...cv),col=getComputedStyle(document.body).getPropertyValue(cv[cv.length-1]>=1?'--up':'--dn').trim();
   const pts=cv.map((x,i)=>[i/(cv.length-1)*w,h-8-(x-mn)/((mx-mn)||1)*(h-16)]);
   const frame=t=>{c.clearRect(0,0,w,h);const k=Math.max(1,Math.floor(t*(pts.length-1))),g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');
     c.beginPath();pts.slice(0,k+1).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));const L=pts[k];c.strokeStyle=col;c.lineWidth=2.5;c.lineJoin='round';c.stroke();c.lineTo(L[0],h);c.lineTo(0,h);c.fillStyle=g;c.fill();c.beginPath();c.arc(L[0],L[1],4,0,7);c.fillStyle=col;c.fill()};
   if(reduced)return frame(1);const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/1000);frame(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-$('tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.v;[...$('tf').children].forEach(x=>x.setAttribute('aria-pressed',x===b));run()};
+$('tf').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v===tf)return;tf=b.dataset.v;[...$('tf').children].forEach(x=>x.setAttribute('aria-pressed',x===b));run()};
 ['cap','risk','sh'].forEach(id=>$(id).onchange=()=>{summary();try{localStorage.setItem('cfg',JSON.stringify({cap:$('cap').value,risk:$('risk').value,sh:$('sh').value}))}catch(e){}if(data[sel]){renderCoins(SYMS.slice().sort((x,y)=>Math.abs(data[y].sig.score)-Math.abs(data[x].sig.score)));renderMood();renderDetail()}});
 $('run').onclick=run;run();
 if('serviceWorker' in navigator){let reg,had=!!navigator.serviceWorker.controller;
