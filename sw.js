@@ -1,5 +1,5 @@
 // Cambia VERSION en cada release: el navegador detecta el cambio y actualiza la app solo.
-const VERSION='2.5.3';
+const VERSION='2.5.4';
 const CACHE='app-'+VERSION;
 const ASSETS=['./','index.html','manifest.webmanifest','icon.svg','strategy.js'];
 
