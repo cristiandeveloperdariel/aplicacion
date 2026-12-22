@@ -1,5 +1,5 @@
 // Cambia VERSION en cada release: el navegador detecta el cambio y actualiza la app solo.
-const VERSION='2.4.0';
+const VERSION='2.5.0';
 const CACHE='app-'+VERSION;
 const ASSETS=['./','index.html','manifest.webmanifest','icon.svg','strategy.js'];
 
@@ -17,4 +17,5 @@ self.addEventListener('fetch',e=>{
     const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r;
   }).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))));
 });
+
 
