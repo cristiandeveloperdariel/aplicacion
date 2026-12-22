@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplicación · Trading Signals</title>
+<meta name="theme-color" content="#1F2A44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+:root{--bg:#EEF1F6;--ink:#1F2A44;--mut:#66718B;--card:#fff;--line:#DDE2EC;--up:#0E8A5F;--dn:#C2362F;--wait:#9A6A12;--acc:#F2A33A;--soft:#F4F6FA}
+@media(prefers-color-scheme:dark){:root{--bg:#10162A;--ink:#E8ECF5;--mut:#93A0BC;--card:#1B2340;--line:#2A3558;--up:#3DD598;--dn:#FF6B64;--wait:#F2C14E;--soft:#222C4D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:18px 14px 48px}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}h2{font-size:1rem;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:6px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.mood{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.coins{display:grid;gap:8px;margin-bottom:12px}
+.coin{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.coin[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}
+.coin.buy{border-left-color:var(--up)}.coin.sell{border-left-color:var(--dn)}.coin.wait,.coin.avoid{border-left-color:var(--wait)}
+.coin small{display:block;color:var(--mut)}
+.gauge{position:relative;height:8px;background:var(--soft);border-radius:4px}
+.gauge:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--mut);opacity:.5}
+.gauge i{position:absolute;top:0;bottom:0;border-radius:4px}
+.chip{font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.buy .chip,.chip.buy{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.sell .chip,.chip.sell{background:color-mix(in srgb,var(--dn) 18%,transparent);color:var(--dn)}
+.wait .chip,.avoid .chip,.chip.wait,.chip.avoid{background:color-mix(in srgb,var(--wait) 18%,transparent);color:var(--wait)}
+.verdict{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.verdict b{font-size:1.6rem;letter-spacing:-.02em}
+.grade{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.words{background:var(--soft);border-radius:10px;padding:10px 12px;margin:8px 0 14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font:inherit;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+.plan{display:grid;grid-template-columns:130px 1fr;gap:14px}
+@media(max-width:520px){.plan{grid-template-columns:1fr}}
+.ladder{position:relative;height:210px;margin:6px 0}
+.ladder:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:3px;background:var(--line);border-radius:2px}
+.mk{position:absolute;left:0;transform:translateY(-50%);display:flex;gap:8px;align-items:center;font-size:.8rem;white-space:nowrap}
+.mk i{width:31px;height:11px;border-radius:6px;display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;align-content:start}
+.k{background:var(--soft);border-radius:10px;padding:8px 10px}.k small{color:var(--mut);display:block;font-size:.75rem}.k b{font-size:1.02rem}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}
+ul.why{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ul.why li{display:flex;gap:8px}ul.why li span{flex:none;width:20px;text-align:center;font-weight:800}
+canvas{width:100%;height:110px;display:block;margin-top:8px}
+details{margin:10px 0}summary{cursor:pointer;color:var(--mut)}
+details.set{display:grid}.setg{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+label{display:grid;gap:2px;font-size:.78rem;color:var(--mut)}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:120px}
+.go{background:var(--acc);color:#1F2A44;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.small{font-size:.8rem;color:var(--mut)}
+.err{color:var(--dn)}
+dl{margin:6px 0 0}dt{font-weight:600;margin-top:6px}dd{margin:0;color:var(--mut)}
+footer{margin-top:18px;display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem}
+#upd{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none}
+
+@property --mood{syntax:'<color>';inherits:true;initial-value:#F2A33A}
+:root{--mood:#F2A33A;transition:--mood 1.4s}
+body{isolation:isolate}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;width:55vmax;height:55vmax}
+body:before{top:-22vmax;left:-16vmax;background:var(--mood);opacity:.22;animation:drift 22s ease-in-out infinite alternate}
+body:after{bottom:-26vmax;right:-16vmax;background:var(--acc);opacity:.13;animation:drift 28s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes gw{from{transform:scaleX(0)}}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes glow{50%{box-shadow:0 0 18px 4px color-mix(in srgb,var(--acc) 60%,transparent)}}
+.coin{transition:transform .2s,box-shadow .25s,border-color .25s}
+.coin:hover{transform:translateY(-2px);box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.coin.enter{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*75ms)}
+.coin.enter .gauge i{animation:gw .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*75ms + 150ms)}
+.chip{transition:background .4s,color .4s}
+.go,.seg button,.tabs button{transition:transform .15s,background .25s,color .25s}
+.go:hover{transform:translateY(-1px)}.go:active,.seg button:active{transform:scale(.95)}
+.tabs button{position:relative}
+.tabbody{animation:fade .4s cubic-bezier(.2,.8,.2,1) both}
+.sk{height:62px;border-radius:12px;background:linear-gradient(90deg,var(--card) 25%,var(--soft) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.2s linear infinite;border:1px solid var(--line)}
+.live{margin-bottom:12px}.prog{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--mood));transition:width 1s linear}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-right:6px;animation:pl 1.6s infinite}
+.ring{width:64px;height:64px;margin-left:auto;flex:none}.ring circle{fill:none;stroke-width:6;stroke-linecap:round}.ring .bg{stroke:var(--line)}
+.ring .rg{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);transform:rotate(-90deg);transform-origin:50% 50%}
+.ring text{font:700 15px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.grade.A{background:linear-gradient(135deg,var(--acc),#ffd27a);color:#1F2A44;animation:glow 2.2s ease-in-out infinite}
+.mk{transition:top .8s cubic-bezier(.2,.9,.3,1.15);transition-delay:calc(var(--d)*90ms)}
+.verdict .chip{view-transition-name:vchip}.verdict .grade{view-transition-name:vgrade}#detail{view-transition-name:vdetail}
+::view-transition-group(vchip),::view-transition-group(vgrade),::view-transition-group(vdetail){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;transition:.35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;z-index:60}
+#toast.on{transform:translate(-50%,0);opacity:1}
+kbd{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;font:inherit;font-size:.75rem}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+main{max-width:1060px}
+.layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.side,.content{min-width:0}
+.coins{grid-auto-flow:column;grid-auto-columns:minmax(210px,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin-bottom:0}
+.coin{scroll-snap-align:start;min-height:64px}
+.seg button{min-height:40px}.tabs button{min-height:44px}
+@media(min-width:860px){.layout{grid-template-columns:320px minmax(0,1fr);align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:2px}
+ .coins{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}}
+.side .card{padding:10px 14px;margin:0 0 8px}.side .setg input,.side .setg select{width:125px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.risk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:560px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.risk{grid-template-columns:1fr}}
+.k{min-width:0;overflow-wrap:anywhere}.k b{font-variant-numeric:tabular-nums}.levels .k{border-top:3px solid var(--line)}.levels .k b{font-size:1.2rem}
+.levels .stop{border-top-color:var(--dn)}.levels .tp{border-top-color:var(--up)}.levels .done{opacity:.55}
+.note{border:1px solid var(--wait);border-left-width:5px;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+.steps button{min-height:44px;font:inherit;font-size:.85rem;border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;cursor:pointer}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.out{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media(max-width:859px){.coin{grid-template-columns:minmax(0,1fr) auto}.coin>div:nth-child(2){display:none}.coins{grid-auto-columns:minmax(190px,62%)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Trading Signals</h1>
+    <div class="seg" id="tf" role="group" aria-label="Timeframe"><button data-v="1h" aria-pressed="false">1h</button><button data-v="4h" aria-pressed="true">4h</button><button data-v="1d" aria-pressed="false">1d</button></div></div>
+  <div class="live"><div id="live" class="small"></div><div class="prog"><i id="prog" style="width:0"></i></div></div>
+  <div id="msg" class="small"></div>
+  <div class="mood" id="mood" hidden></div>
+  <div class="layout"><aside class="side"><details class="card set"><summary id="sum">Risk settings</summary><div class="setg">
+    <label>Capital (USD)<input id="cap" type="number" value="10000" min="1"></label>
+    <label>Risk per trade (%)<input id="risk" type="number" value="1" min="0.1" max="5" step="0.1"></label>
+    <label>Short selling<select id="sh"><option value="1">Allowed (futures)</option><option value="0">Not allowed (spot)</option></select></label>
+    <label>&nbsp;<button class="go" id="run">Refresh</button></label></div></details><div class="coins" id="coins"></div></aside>
+  <div class="content"><div class="card" id="detail" hidden aria-live="polite"></div></div></div>
+  <details class="card"><summary>What do these terms mean?</summary><dl>
+    <dt>Grade A / B / C</dt><dd>How many independent signals agree. A = strongest, and the bigger timeframe agrees too. C is weak and is left out of the track record. No grade means: don't trade.</dd>
+    <dt>Stop loss</dt><dd>The price where the idea is proven wrong. You exit there and accept a small, planned loss.</dd>
+    <dt>Target 1 / Target 2</dt><dd>Where to take profits. Suggested: sell half at Target 1 and move your stop to your entry price, so the rest can't turn into a loss. Sell the rest at Target 2.</dd>
+    <dt>Risk per trade</dt><dd>The planned loss if the stop is hit, as a % of your capital. Position value is capped at your capital, which can make the actual risk smaller. Price gaps and fees can make a loss larger.</dd>
+    <dt>R</dt><dd>One unit of risk. +2R means you made twice what you risked.</dd>
+    <dt>Profit factor</dt><dd>Total wins divided by total losses. Above 1.3 is decent; below 1 loses money.</dd>
+    <dt>Out-of-sample</dt><dd>The most recent 40% of history, shown separately so you can see whether results held up lately.</dd></dl></details>
+  <p class="small">Automated technical analysis, not financial advice. No signal guarantees profit and you can lose money. Past results, especially from few trades, do not predict the future. Practice with paper trading before using real money.</p>
+  <p class="small">Shortcuts: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> timeframe · <kbd>↑</kbd> <kbd>↓</kbd> switch coin</p>
+  <footer><span>Version <b id="ver"></b></span><button id="chk" style="background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer">Check for update</button></footer>
+</main>
+<div id="upd" role="status">Updating to the new version…</div>
+<canvas id="fx"></canvas><div id="toast"></div>
+<script src="strategy.js"></script>
+<script>
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v.replace(/var\((--[\w-]+)\)/,'$1')).trim();
+function swap(fn){if(!reduced&&document.startViewTransition)document.startViewTransition(fn);else fn()}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+function animateNums(root){if(reduced)return;root.querySelectorAll('[data-n]').forEach(el=>{
+  const to=+el.dataset.n,f={usd:x=>'$'+Math.round(x).toLocaleString('en-US'),fmt:x=>x>=100?x.toFixed(2):x>=1?x.toFixed(3):x.toFixed(5),int:x=>Math.round(x)}[el.dataset.f],from=el.dataset.f==='fmt'?to*.96:0,t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+let parts=[],fxOn=false;
+function burst(el,n,cols){if(reduced||!el)return;const c=document.getElementById('fx'),r=el.getBoundingClientRect();c.width=innerWidth;c.height=innerHeight;
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,v=2+Math.random()*5;parts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,s:2+Math.random()*3,c:cols[i%cols.length]})}
+  if(!fxOn){fxOn=true;const g=c.getContext('2d'),loop=()=>{g.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.l>0);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.vx*=.99;p.l-=.018;g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()});
+    if(parts.length)requestAnimationFrame(loop);else{fxOn=false;g.clearRect(0,0,c.width,c.height)}};loop()}}
+function skeleton(){document.getElementById('coins').innerHTML='<div class="sk"></div>'.repeat(5);document.getElementById('detail').hidden=true;document.getElementById('mood').hidden=true}
+let lastUpd=null,bucket=null;
+function stamp(){lastUpd=new Date()}
+setInterval(()=>{if(typeof tf==='undefined')return;const dur=TFMS[tf],now=Date.now(),rem=dur-now%dur,b=Math.floor(now/dur),
+  hh=Math.floor(rem/36e5),mm=String(Math.floor(rem%36e5/6e4)).padStart(2,'0'),ss=String(Math.floor(rem%6e4/1e3)).padStart(2,'0');
+  document.getElementById('live').innerHTML='<span class="pulse"></span>Live'+(lastUpd?' · updated '+lastUpd.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'')+' · next '+tf+' candle in '+hh+':'+mm+':'+ss;
+  document.getElementById('prog').style.width=((1-rem/dur)*100)+'%';
+  if(bucket!==null&&b!==bucket){toast('New candle closed: refreshing');setTimeout(run,4000)}bucket=b},1000);
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;
+  if('123'.includes(e.key)&&e.key){document.getElementById('tf').children[+e.key-1].click()}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&window.ORDER){e.preventDefault();const o=window.ORDER,i=o.indexOf(sel),j=(i+(e.key==='ArrowDown'?1:o.length-1))%o.length;sel=o[j];leg=0;renderCoins(o);swap(renderDetail)}});
+</script>
+<script>
+const VERSION="2.3.0",$=id=>document.getElementById(id);$('ver').textContent=VERSION;
+const SYMS=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT'],HOSTS=['https://data-api.binance.vision','https://api.binance.com','https://api.binance.us'];
+const TFMS={'1h':36e5,'4h':144e5,'1d':864e5,'1w':6048e5},HTF={'1h':'4h','4h':'1d','1d':'1w'};
+let tf='4h',data={},sel=null,tab='plan',leg=0,seq=0;
+async function klines(sym,iv){let last;for(const h of HOSTS){try{const r=await fetch(`${h}/api/v3/klines?symbol=${sym}&interval=${iv}&limit=1000`);if(!r.ok)throw new Error(r.status);
+  return (await r.json()).map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}))}catch(e){last=e}}throw last}
+const fmt=x=>x>=100?x.toFixed(2):x>=1?x.toFixed(3):x.toFixed(5),usd=x=>'$'+x.toLocaleString('en-US',{maximumFractionDigits:0}),pc=x=>(x*100).toFixed(1)+'%';
+const sh=()=>$('sh').value==='1';
+function verdict(s){if(!s.grade)return{k:'wait',t:'WAIT'};if(s.score>0)return{k:'buy',t:'BUY'};return sh()?{k:'sell',t:'SELL / SHORT'}:{k:'avoid',t:'AVOID'}}
+async function run(){
+  $('msg').textContent='Loading market data…';$('msg').className='small';data={};const my=++seq,iv=tf;window.ORDER=null;skeleton();
+  try{
+    const got={};await Promise.all(SYMS.map(async s=>{const[a,b]=await Promise.all([klines(s,iv),klines(s,HTF[iv])]);a.pop();
+      const I=Strat.build(a);I.tfMs=TFMS[iv];I.htf=Strat.makeHtf(b,TFMS[HTF[iv]]);const sig=Strat.signalAt(I,a.length-1);if(sig)got[s]={I,sig}}));
+    if(my!==seq)return;if(Object.keys(got).length<SYMS.length)throw new Error('not enough price history');data=got;
+    $('msg').textContent='';const order=SYMS.slice().sort((x,y)=>Math.abs(data[y].sig.score)-Math.abs(data[x].sig.score));
+    sel=order[0];renderMood();renderCoins(order,true);renderDetail();stamp()
+  }catch(e){if(my!==seq)return;$('coins').innerHTML='';$('msg').innerHTML='<span class="err">Could not load market data ('+e.message+'). Check your connection and try again.</span>'}}
+function renderMood(){const up=SYMS.filter(s=>data[s].sig.score>=30).length,dn=SYMS.filter(s=>data[s].sig.score<=-30).length,n=SYMS.length;
+  const m=up>=3?['Mostly bullish','var(--up)',up+' of '+n+' coins are trending up']:dn>=3?['Mostly bearish','var(--dn)',dn+' of '+n+' coins are trending down']:['Mixed / sideways','var(--wait)','No clear market-wide direction'];
+  document.documentElement.style.setProperty('--mood',cssv(m[1]));$('mood').hidden=false;$('mood').innerHTML=`<span class="dot" style="background:${m[1]}"></span><div><b>${m[0]}</b> <span class="mut">· ${m[2]}</span></div>`}
+function renderCoins(order,anim){window.ORDER=order;$('coins').innerHTML='';order.forEach(s=>{const d=data[s].sig,v=verdict(d),w=Math.abs(d.score)/2,b=document.createElement('button');
+  b.className='coin '+v.k+(anim?' enter':'');b.style.setProperty('--i',order.indexOf(s));b.setAttribute('aria-pressed',s===sel);
+  b.innerHTML=`<div><b>${s.replace('USDT','')}</b><small data-n="${d.close}" data-f="fmt">${fmt(d.close)}</small></div><div><div class="gauge"><i style="transform-origin:${d.score>=0?'left':'right'};left:${d.score>=0?50:50-w}%;width:${w}%;background:${d.score>=0?'var(--up)':'var(--dn)'}"></i></div><small>${d.regime==='range'?'Sideways market':d.regime==='trend'?'Trending':'Weak trend'}</small></div><span class="chip">${v.t}${d.grade&&v.k!=='wait'?' · '+d.grade:''}</span>`;
+  b.onclick=()=>{sel=s;leg=0;renderCoins(order);swap(renderDetail)};$('coins').append(b)});if(anim)animateNums($('coins'))}
+function words(n,d,p,v){
+  if(v.k==='wait')return d.blocked?`The next ${d.score>0?'resistance':'support'} level is closer than ${Strat.RR}R, so there isn't enough room for profit. Wait.`:Math.abs(d.score)<30?`${n} has no clear direction right now. No position is the best position.`:`A setup in ${n} is forming but isn't strong enough yet. Check again after the next candle closes.`;
+  if(v.k==='avoid')return `${n} is trending down. With short selling off, stay out.`;
+  const up=v.k==='buy';return d.strat==='range'?`${n} stretched too far ${up?'down':'up'} in a sideways market and may snap back.`:`${n} is in a strong ${up?'uptrend':'downtrend'}${d.aligned?' and the bigger timeframe agrees':''}.`}
+function ladder(p){const pr=[['Target 2',p.tp2,'var(--up)'],['Target 1',p.tp1,'var(--up)'],['Entry',p.entry,'var(--mut)'],['Stop',p.sl,'var(--dn)']],mx=Math.max(...pr.map(x=>x[1])),mn=Math.min(...pr.map(x=>x[1])),top=x=>6+(mx-x)/(mx-mn)*88,et=top(p.entry);
+  return `<div class="ladder">${pr.map((x,i)=>`<div class="mk" data-top="${top(x[1])}" style="top:${et}%;--d:${i}"><i style="background:${x[2]}"></i><span><b>${x[0]}</b> ${fmt(x[1])}<br><span class="mut">${((x[1]/p.entry-1)*100).toFixed(1)}%</span></span></div>`).join('')}</div>`}
+function renderDetail(){
+  if(!data[sel])return;const {I,sig:d}=data[sel],n=sel.replace('USDT',''),v=verdict(d),cap=+$('cap').value,rk=Math.min(5,Math.max(0,+$('risk').value)),act=v.k==='buy'||v.k==='sell',p=act?Strat.plan(d,cap,rk):null;
+  const up=v.k==='buy',L=p?p.size*Math.abs(p.entry-p.sl):0,capped=p&&L<p.maxLoss*.999,out=up?'Sell':'Buy back',money=x=>'$'+x.toLocaleString('en-US',{maximumFractionDigits:x<100?2:0});
+  const tile=(t,x,c='',sub='')=>`<div class="k ${c}"><small>${t}</small><b>${x}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  const pct=x=>((x/p.entry-1)*100).toFixed(1)+'% from entry';
+  let top='';
+  if(p){top=`${d.grade==='C'?'<div class="note"><b>Weak setup (grade C).</b> The track record only tests A and B, so this one is unproven. Consider just watching it.</div>':''}
+    <div class="levels">${tile(up?'Entry (buy near)':'Entry (sell near)',fmt(p.entry))}${leg?tile('Stop (moved to entry)',fmt(p.entry),'stop','after Target 1'):tile('Stop loss',fmt(p.sl),'stop',pct(p.sl))}${tile('Target 1 · 50%',fmt(p.tp1),'tp'+(leg?' done':''),leg?'✓ reached in this scenario':pct(p.tp1))}${tile('Target 2 · 50%',fmt(p.tp2),'tp',pct(p.tp2))}</div>
+    <div class="risk">${tile('Loss if stopped at first','<span class="dn">−'+money(L)+'</span>','',(L/cap*100).toFixed(2)+'% of capital, before fees')}${tile('Position value',money(p.notional),'',(p.notional/cap*100).toFixed(0)+'% of capital')}${tile('Size',p.size.toPrecision(3)+' '+n,'',(p.size/2).toPrecision(3)+' per half')}</div>
+    ${capped?`<p class="note">Size is limited to your capital, so the real risk is ${money(L)}, below your ${money(p.maxLoss)} setting.</p>`:''}`}
+  else if(act)top='<div class="note">Enter a capital and risk above zero to see a trade plan.</div>';
+  let body='';
+  if(tab==='plan')body=p?`<h2>Exit path (preview, not a live position)</h2><div class="steps">${['1 · Open','2 · Target 1 hit','3 · Outcomes'].map((t,i)=>`<button data-leg="${i}" aria-pressed="${leg===i}">${t}</button>`).join('')}</div>
+    ${leg===0?`<p>Open 100% with the stop at <b>${fmt(p.sl)}</b>. At <b>${fmt(p.tp1)}</b>, ${out.toLowerCase()} half.</p>`:leg===1?`<p>${out} ${(p.size/2).toPrecision(3)} ${n}: <b class="up">+${money(L/2)}</b> locked. 50% stays open. <b>Move your stop to ${fmt(p.entry)}</b>, then aim for ${fmt(p.tp2)}.</p>`:`<div class="out"><span>Stop hit before Target 1</span><b class="dn">−${money(L)} (−1R)</b></div><div class="out"><span>Target 1, then stopped at entry</span><b class="up">+${money(L/2)} (+0.5R)</b></div><div class="out"><span>Target 1, then Target 2 (best case)</span><b class="up">+${money(L*1.5)} (+1.5R)</b></div>`}
+    <p class="small">Before fees. Price gaps can fill worse than your stop. Close whatever is left after about 50 candles.</p><button class="go" id="copy">Copy plan</button>`:'<p class="mut">No trade plan: there is no valid setup right now. See <b>Why</b> for the reasons.</p>';
+  if(tab==='why')body=`<ul class="why">${d.reasons.map(r=>`<li><span class="${r.ok===null?'mut':r.ok?'up':'dn'}">${r.ok===null?'•':r.ok?'✓':'✗'}</span>${r.txt}</li>`).join('')}</ul><p class="small">✓ supports · ✗ works against · score ${d.score.toFixed(0)} of ±100 (a trade needs ±${Strat.TH})</p>`;
+  if(tab==='hist'){const b=Strat.backtest(I,{shorts:sh(),riskPct:rk||1}),o=b.oos,a=b.all,pf=x=>isFinite(x.pf)?x.pf.toFixed(2):'∞';
+    body=`<p>Following every <b>grade A and B</b> signal on ${n} over ${I.cs.length} candles (fees included) returned <b class="${a.ret>=0?'up':'dn'}">${pc(a.ret)}</b>, with a worst drop of ${pc(a.mdd)}.</p>
+    <h2>Most recent 40%</h2><div class="facts">${tile('Trades',o.n)}${tile('Win rate',pc(o.win))}${tile('Profit factor',pf(o))}${tile('Avg per trade',o.exp.toFixed(2)+' R')}${tile('Return',pc(o.ret))}${tile('Worst drop',pc(o.mdd))}</div>
+    <p class="small">All history: ${a.n} trades, ${pc(a.win)} wins, profit factor ${pf(a)}. Trend: ${b.trend.n} · bounce: ${b.range.n}. This test does not apply the capital cap on position size.</p>
+    ${a.n<30?`<p class="small err">Only ${a.n} trades: too few to trust.</p>`:''}<canvas id="cv" width="700" height="110"></canvas>`;window._cv=a.curve}
+  const box=$('detail'),col=d.score>=0?'var(--up)':'var(--dn)',sc=Math.abs(d.score),closed=new Date(I.cs[I.cs.length-1].t+I.tfMs);box.hidden=false;
+  box.innerHTML=`<div class="verdict"><b>${n}</b><span class="chip ${v.k}">${v.t}</span>${d.grade?`<span class="grade ${d.grade}" title="Setup grade">${d.grade}</span>`:''}<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="Signal strength ${sc.toFixed(0)} of 100"><circle class="bg" cx="32" cy="32" r="26"/><circle class="rg" cx="32" cy="32" r="26" stroke="${col}" stroke-dasharray="163.4" style="stroke-dashoffset:${163.4*(1-sc/100)}"/><text x="32" y="32">${sc.toFixed(0)}</text></svg></div>
+  <div class="small">Signal from the candle closed ${closed.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})} · check the live price before acting</div><div class="words">${words(n,d,p,v)}</div>${top}
+  <div class="tabs" role="tablist">${[['plan','Exit plan'],['why','Why'],['hist','Track record']].map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join('')}</div><div class="tabbody">${body}</div>`;
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;swap(renderDetail)});
+  box.querySelectorAll('[data-leg]').forEach(b=>b.onclick=()=>{leg=+b.dataset.leg;swap(renderDetail)});
+  if($('copy'))$('copy').onclick=()=>{const t=`${n}/USDT ${v.t} (grade ${d.grade}, ${tf})\nEntry ${fmt(p.entry)}\nStop ${fmt(p.sl)}\nTarget 1 ${fmt(p.tp1)}: close 50%, move stop to entry\nTarget 2 ${fmt(p.tp2)}: close the rest\nSize ${p.size.toPrecision(3)} ${n} (${money(p.notional)})\nRisk ${money(L)} before fees`;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Plan copied ✓'),()=>toast('Could not copy'))};
+  if(tab==='hist')draw(window._cv)}
+function summary(){const c=+$('cap').value;$('sum').textContent=`Risk: ${$('risk').value}% of $${c.toLocaleString('en-US')} · ${sh()?'long + short':'spot only'}`}
+try{const o=JSON.parse(localStorage.getItem('cfg')||'{}');['cap','risk','sh'].forEach(k=>{if(o[k])$(k).value=o[k]})}catch(e){}summary();
+function draw(cv){const el=$('cv');if(!el)return;if(cv.length<2)cv=[1,1];const c=el.getContext('2d'),w=700,h=110,mn=Math.min(...cv),mx=Math.max(...cv),col=getComputedStyle(document.body).getPropertyValue(cv[cv.length-1]>=1?'--up':'--dn').trim();
+  const pts=cv.map((x,i)=>[i/(cv.length-1)*w,h-8-(x-mn)/((mx-mn)||1)*(h-16)]);
+  const frame=t=>{c.clearRect(0,0,w,h);const k=Math.max(1,Math.floor(t*(pts.length-1))),g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');
+    c.beginPath();pts.slice(0,k+1).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));const L=pts[k];c.strokeStyle=col;c.lineWidth=2.5;c.lineJoin='round';c.stroke();c.lineTo(L[0],h);c.lineTo(0,h);c.fillStyle=g;c.fill();c.beginPath();c.arc(L[0],L[1],4,0,7);c.fillStyle=col;c.fill()};
+  if(reduced)return frame(1);const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/1000);frame(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+$('tf').onclick=e=>{const b=e.target.closest('button');if(!b)return;tf=b.dataset.v;[...$('tf').children].forEach(x=>x.setAttribute('aria-pressed',x===b));run()};
+['cap','risk','sh'].forEach(id=>$(id).onchange=()=>{summary();try{localStorage.setItem('cfg',JSON.stringify({cap:$('cap').value,risk:$('risk').value,sh:$('sh').value}))}catch(e){}if(data[sel]){renderCoins(SYMS.slice().sort((x,y)=>Math.abs(data[y].sig.score)-Math.abs(data[x].sig.score)));renderMood();renderDetail()}});
+$('run').onclick=run;run();
+if('serviceWorker' in navigator){let reg,had=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(r=>{reg=r;setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had){had=true;return}$('upd').style.display='block';setTimeout(()=>location.reload(),800)});
+  $('chk').onclick=async()=>{if(reg){await reg.update();$('chk').textContent="You're up to date"}}}
+</script>
+</body>
+</html>
