@@ -1,1 +1,2 @@
-{"name":"Aplicación","short_name":"Aplicación","start_url":"./","scope":"./","display":"standalone","background_color":"#1F2A44","theme_color":"#1F2A44","lang":"en","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],"version":"2.3.1"}
+{"name":"Aplicación","short_name":"Aplicación","start_url":"./","scope":"./","display":"standalone","background_color":"#1F2A44","theme_color":"#1F2A44","lang":"en","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],"version":"2.4.0"}
+
